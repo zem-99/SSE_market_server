@@ -102,6 +102,7 @@ func CollectRoute(r *gin.Engine) *gin.Engine {
 	auth.POST("/api/auth/submitReport", controller.SubmitReport)
 	auth.GET("/api/auth/info", controller.Info)
 	noauth.POST("/api/auth/uploadPhotos", controller.UploadPhotos)
+	auth.POST("/api/auth/uploadAttachment", controller.UploadAttachment)
 	noauth.POST("/api/auth/uploadAvatar", controller.UploadAvatar)
 	noauth.POST("/api/auth/updateAvatar", controller.UpdateAvatar)
 	auth.POST("/api/auth/getAvatar", controller.GetAvatar)
