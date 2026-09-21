@@ -16,7 +16,7 @@ import (
 )
 
 const (
-	attachmentMaxUploadSize = 50 << 20 // 50 MB
+	attachmentMaxUploadSize = 150 << 20 // 150 MB（nginx ssemarket.cn:443 client_max_body_size 200m 之内）
 	attachmentCOSPrefix     = "attachment/"
 )
 
@@ -37,7 +37,7 @@ func UploadAttachment(c *gin.Context) {
 		return
 	}
 	if file.Size > attachmentMaxUploadSize {
-		response.Response(c, http.StatusBadRequest, 400, nil, "文件不能超过50MB")
+		response.Response(c, http.StatusBadRequest, 400, nil, "文件不能超过150MB")
 		return
 	}
 
